@@ -21,7 +21,7 @@
 
 ## 安装
 1. 安装 [Tampermonkey](https://www.tampermonkey.net/) 浏览器扩展。[国内](https://www.crxsoso.com/webstore/detail/dhdgffkkebhmkfjojejmpbldmpobfkfo)安装
-2. 点击 [脚本链接](https://cn-greasyfork.org/zh-CN/scripts/486211) 或手动复制脚本代码。
+2. 点击 [脚本链接](https://greasyfork.org/zh-CN/scripts/486211) 或手动复制脚本代码。
 3. 在 Tampermonkey 中创建一个新脚本，将代码粘贴到编辑器中并保存。
 
 ## Q&A
@@ -91,7 +91,7 @@
 |          [电网](https://ecp.sgcc.com.cn/)           |  ✅   |    ✅     |    ✅     |    ✅     |    ✅    |    ✅     |    ❌    |    ❌     |
 |            [夸克](https://vt.quark.cn/)             |  ✅   |    ✅     |    ✅     |    ✅     |    ✅    |    ❌     |    ❌    |    ❌     |
 
-之前支持后来移除的平台请移步 [kill-e-book](https://cn-greasyfork.org/zh-CN/scripts/497405-kill-e-book) 电子书下载脚本
+之前支持后来移除的平台请移步 [kill-e-book](https:///zh-CN/scripts/497405-kill-e-book) 电子书下载脚本
 
 ## 功能
 
