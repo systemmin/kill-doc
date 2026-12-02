@@ -188,12 +188,13 @@
 
 最新版本
 
-- 2026/08/29 `v7.8` 修改GB标准，网站域名更新了
+- 2026/12/02 `v7.9` 面板增加ShadowDOM
 
 历史版本
 
 <details>
 	<summary>点击查看</summary>
+    <li><span>2026/08/29 </span><code>v7.8</code><span>修改GB标准，网站域名更新了</span></li>
     <li><span>2025/12/12 </span><code>v7.7</code><span>修改交通运输标准，之前的地址可能改了</span></li>
     <li><span>2025/11/21 </span><code>v7.6</code><span>能源标准修改协议地址</span></li>
     <li><span>2025/09/19 </span><code>v7.5</code><span>夸克支持PPTX格式文件，优化文件下载标题</span></li>

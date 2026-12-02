@@ -2,7 +2,7 @@
 // @name         【最强无套路脚本】你能看见多少我能下载多少&下载公开免费的PPT、PDF、DOC、TXT等文件
 // @namespace    http://tampermonkey.net/
 // @homepage	 https://github.com/systemmin/kill-doc
-// @version      7.8
+// @version      7.9
 // @description  百度|原创力|人人|360文库|豆丁|豆丁建筑|道客|MBA智库|得力|七彩学科|金锄头|爱问|蚂蚁|读根网|搜弘|微传网|淘豆网|GB|国标全文公开|JJG|行业标准|轻竹办公|自然标准|交通标准|飞书|江苏计量|水利部|招投标|能源标准|认证认可标准|腾讯文档|绿色建站|电网|夸克文库等公开免费文档下载
 // @author       Mr.Fang
 // @match        https://*.book118.com/*
@@ -83,11 +83,7 @@
 	const prefix = generateRandomString() + "_";
 	const boxId = generateRandomString()
 	let styles =
-		`#${prefix}${boxId}{position:fixed;top:50%;transform:translateY(-50%);right:20px;gap:20px;flex-direction:column;z-index:2147483647;display:flex}`;
-	styles +=
-		`.${prefix}box{padding:10px;cursor:pointer;border-color:rgb(0,102,255);border-radius:5px;background-color:white;color:rgb(0,102,255);margin-right:10px;box-shadow:rgb(207,207,207) 1px 1px 9px 3px}.${prefix}active{color: green}#${prefix}speed{color: red;}`;
-	styles +=
-		`@media print{html{height:auto !important}body{display:block !important}#app-left{display:none !important}#app-right{display:none !important}#${prefix}${boxId}{display:none !important}.menubar{display:none !important}.top-bar-right{display:none !important}.user-guide{display:none !important}#app-reader-editor-below{display:none !important}.no-full-screen{display:none !important}.comp-vip-pop{display:none !important}.center-wrapper{width:auto !important}.reader-thumb,.related-doc-list,.fold-page-content,.try-end-fold-page,.lazy-load,#${prefix}textarea,#nav-menu-wrap{display:none !important}}`
+		`@media print{html{height:auto !important}body{display:block !important}#app-left{display:none !important}#app-right{display:none !important}#${prefix}host{display:none !important}.menubar{display:none !important}.top-bar-right{display:none !important}.user-guide{display:none !important}#app-reader-editor-below{display:none !important}.no-full-screen{display:none !important}.comp-vip-pop{display:none !important}.center-wrapper{width:auto !important}.reader-thumb,.related-doc-list,.fold-page-content,.try-end-fold-page,.lazy-load,#${prefix}textarea,#nav-menu-wrap{display:none !important}}`
 
 	// canvas 禁止重写 drawImage
 	const canvasRenderingContext2DPrototype = CanvasRenderingContext2D.prototype;
@@ -196,6 +192,7 @@
 
 	class Utility {
 		debug = true;
+		_shadow = null; // gui() 创建的面板 ShadowRoot
 
 		/**
 		 * 添加 css 样式
@@ -245,7 +242,7 @@
 		}
 
 		query(el) {
-			return document.querySelector(el);
+			return (this._shadow && this._shadow.querySelector(el)) || document.querySelector(el);
 		}
 
 		queryAll(el) {
@@ -288,6 +285,20 @@
 		}
 
 		gui(boxs) {
+
+			const host = document.createElement('div');
+			host.id = prefix + 'host';
+			const shadow = host.attachShadow({mode: 'closed'});
+			this._shadow = shadow; 
+
+			const style = this.createEl('', 'style');
+			style.textContent =
+				`:host{position:fixed;top:50%;transform:translateY(-50%);right:20px;z-index:2147483647;display:flex}` +
+				`#${prefix}${boxId}{gap:20px;flex-direction:column;display:flex}` +
+				`.${prefix}box{padding:10px;cursor:pointer;border-color:rgb(0,102,255);border-radius:5px;background-color:white;color:rgb(0,102,255);margin-right:10px;box-shadow:rgb(207,207,207) 1px 1px 9px 3px}` +
+				`.${prefix}active{color:green}` +
+				`#${prefix}speed{color:red}`;
+
 			const box = this.createEl(prefix + boxId, 'div');
 			for (let x in boxs) {
 				let item = boxs[x];
@@ -309,7 +320,8 @@
 				}
 				box.append(el);
 			}
-			document.body.append(box);
+			shadow.append(style, box);
+			document.body.appendChild(host);
 		}
 
 		sleep(ms) {
